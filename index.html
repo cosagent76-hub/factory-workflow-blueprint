@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>OpenClaw Factory Blueprint</title>
+<style>
+:root{--bg:#090d16;--ink:#f4f7ff;--muted:#aab6d8;--line:#63749f;--panel:#121a2d;--panel2:#17213a;--gate:#2a2235;--gateLine:#eecb74;--good:#78e6a2;--bad:#ff7c91;--blue:#7ec8ff;--violet:#c8a7ff}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 12% 4%,#1c2750,#090d16 55%);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{max-width:1280px;margin:0 auto;padding:22px}h1{margin:0;font-size:24px;letter-spacing:-.02em}.sub{color:var(--muted);font-size:13px;margin:6px 0 16px}.grid{display:grid;grid-template-columns:130px repeat(6,1fr);gap:10px}.lane{color:#d9e5ff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;justify-content:flex-end;text-align:right;padding-right:8px}.node{min-height:92px;border:1px solid #2d3c61;background:linear-gradient(180deg,var(--panel),#0f1628);border-radius:16px;padding:12px;position:relative;box-shadow:0 8px 28px rgba(0,0,0,.16)}.node h3{font-size:15px;margin:0 0 6px}.node p{font-size:12px;line-height:1.35;color:var(--muted);margin:0}.gate{border-color:var(--gateLine);background:linear-gradient(180deg,#241e31,#171321)}.gate h3{color:#ffe3a3}.good{border-color:var(--good);background:linear-gradient(180deg,#122b26,#0e1c19)}.bad{border-color:var(--bad);background:linear-gradient(180deg,#301a26,#1a1118)}.obs{border-style:dashed;border-color:var(--blue);background:rgba(126,200,255,.07)}.blank{visibility:hidden}.arrow{position:absolute;right:-16px;top:42%;color:var(--line);font-size:26px;z-index:2}.down{position:absolute;left:48%;bottom:-20px;color:var(--line);font-size:24px;z-index:2}.tag{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:#091018;background:var(--blue);border-radius:999px;padding:2px 7px;font-weight:800;margin-bottom:6px}.tag.warn{background:var(--gateLine)}.tag.good{background:var(--good)}.tag.bad{background:var(--bad)}.side{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}.side .node{min-height:118px}.sources{margin-top:16px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);border-radius:16px;padding:14px}.sources h2{font-size:14px;margin:0 0 8px}.sources ul{margin:0;padding-left:18px;color:var(--muted);font-size:12px;line-height:1.45}.principle{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:10px}.pill{border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.035)}.pill b{color:var(--ink);display:block;margin-bottom:3px}@media(max-width:900px){.grid{grid-template-columns:1fr}.lane{justify-content:flex-start;text-align:left}.blank{display:none}.arrow,.down{display:none}.side,.principle{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>OpenClaw Factory Blueprint — visualized from remaining docs</h1>
+<div class="sub">Grounded in the Constitution draft, P0/P2 salvage decisions, and operations-review source principles. This shows the factory as a governed loop, not a linear task board.</div>
+
+<div class="grid">
+  <div class="lane">Authority</div>
+  <div class="node"><span class="tag">Input</span><h3>Shane / approved intent / signal</h3><p>Highest authority. Signals do not automatically become work.</p><span class="arrow">→</span></div>
+  <div class="node gate"><span class="tag warn">Gate</span><h3>Supervisor Intake</h3><p>Promote, stage, research, drop, or ask Shane. Requires value, authority, validation path, and reason now.</p><span class="arrow">→</span></div>
+  <div class="node"><span class="tag">Optional</span><h3>Research / Scout</h3><p>Reduces uncertainty. Returns evidence to intake; does not auto-promote work.</p></div>
+  <div class="node bad"><span class="tag bad">Decision</span><h3>Shane boundary</h3><p>Only when authority, strategy, cost, trust, or product judgment is materially ambiguous.</p></div>
+  <div class="blank node"></div><div class="blank node"></div>
+
+  <div class="lane">Planning</div>
+  <div class="blank node"></div><div class="blank node"></div>
+  <div class="node"><span class="tag">Planner</span><h3>Frame work packet</h3><p>Objective, why-now, source, context, scope, non-goals, acceptance logic, validation path, owner, escalation threshold.</p><span class="arrow">→</span></div>
+  <div class="node gate"><span class="tag warn">Gate</span><h3>Ready Gate</h3><p>Ready means executable, not interesting. Worker and Validator can act without guessing.</p><span class="arrow">→</span></div>
+  <div class="node bad"><span class="tag bad">Not ready</span><h3>Return to framing</h3><p>Missing scope, owner, validation path, assumptions, or escalation rule.</p></div>
+  <div class="blank node"></div>
+
+  <div class="lane">Production</div>
+  <div class="blank node"></div><div class="blank node"></div><div class="blank node"></div><div class="blank node"></div>
+  <div class="node"><span class="tag">Worker</span><h3>Execute bounded slice</h3><p>Produce change/artifact inside boundary. Surface risks and unverified areas. Run meaningful checks.</p><span class="arrow">→</span></div>
+  <div class="node"><span class="tag">Evidence</span><h3>Worker handoff</h3><p>Changed surfaces, checks run, observed results, open risks, durable references.</p></div>
+
+  <div class="lane">Validation</div>
+  <div class="blank node"></div><div class="blank node"></div><div class="blank node"></div><div class="blank node"></div>
+  <div class="node"><span class="tag">Validator</span><h3>Independent verification</h3><p>Validate outcome against requirement. Distinguish VERIFIED, PARTIAL, MISSING, FAILED, UNVERIFIED.</p><span class="arrow">→</span></div>
+  <div class="node gate"><span class="tag warn">Gate</span><h3>Evidence Gate</h3><p>Claim boundary, changed surfaces, method, observed result, durable evidence path, outcome status, next-state recommendation.</p></div>
+
+  <div class="lane">Continuation</div>
+  <div class="node bad"><span class="tag bad">Breaker</span><h3>Stop narrow unsafe path</h3><p>Repeated no-progress, duplicate owner, authority breach, runtime thrash, false motion, unsafe side effects.</p></div>
+  <div class="node bad"><span class="tag bad">Waiting / Blocked</span><h3>First-class pause</h3><p>Reason, resolver, resume condition, context, evidence references, escalation rule.</p></div>
+  <div class="node"><span class="tag">Redispatch</span><h3>Rework path</h3><p>Failure produces structured next state, owner, and re-entry condition — not narrative residue.</p></div>
+  <div class="node gate"><span class="tag warn">Gate</span><h3>Supervisor Acceptance</h3><p>Judges intent alignment, validation integrity, outcome evidence, continuation owner, and next state.</p><span class="arrow">→</span></div>
+  <div class="node good"><span class="tag good">Adopt</span><h3>Release / Done</h3><p>Only VERIFIED advances without explicit exception. Releaser controls landing when risk is nontrivial.</p><span class="arrow">→</span></div>
+  <div class="node good"><span class="tag good">Improve</span><h3>Learn lightly</h3><p>Promote reusable lessons only when they improve future autonomous delivery.</p></div>
+
+  <div class="lane">Visibility</div>
+  <div class="node obs" style="grid-column:2 / span 6"><span class="tag">Operator Surface</span><h3>Exception-first observability, not authority</h3><p>Shows current owner, next move, blockers, stale work, failed/degraded runs, authority mismatches, last evidence, freshness, provenance, and decisions needed. It observes the factory and exposes degraded truth, but source truth wins.</p></div>
+</div>
+
+<div class="principle">
+  <div class="pill"><b>Core shape</b>Closed loop with gates, not a ticket conveyor belt.</div>
+  <div class="pill"><b>Control point</b>Supervisor governs authority, readiness, evidence, continuation, and breakers.</div>
+  <div class="pill"><b>Production cell</b>Planner → Worker → Validator, with role separation even if runtime overlaps.</div>
+  <div class="pill"><b>Failure mode</b>Anything partial/failed/unverified routes to rework, waiting, blocked, research, Shane, or breaker.</div>
+  <div class="pill"><b>Visual test</b>If a dashboard can move work without source truth/evidence, the design is wrong.</div>
+</div>
+
+<div class="sources">
+<h2>Docs this is grounded in</h2>
+<ul>
+<li><b>Factory Constitution draft:</b> mission, authority order, roles, states, evidence gate, continuation, blockers, breakers, runtime governance, operator-surface rules.</li>
+<li><b>P0 salvage:</b> proof loop, delivery-pod contract, workflow states, canonical role contracts, evidence contract, waits/blockers/resume, good work-item quality bar.</li>
+<li><b>Operations review:</b> continuation model, acceptance as non-endpoint, source precedence, runtime capability routing, redispatch, lifecycle truth.</li>
+<li><b>P2 salvage:</b> intake/promotion rules, work packet shape, small role set, operator views, runtime governance, memory/cleanup discipline.</li>
+</ul>
+</div>
+</div>
+</body>
+</html>
